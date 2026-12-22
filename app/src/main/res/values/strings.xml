@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">实验3 Android界面组件</string>
+    <string name="main_hint">点击按钮进入对应的实验：1. ListView（SimpleAdapter）　2. 自定义 AlertDialog　3. XML 菜单　4. ActionMode 上下文菜单　5. RecyclerView</string>
+
+    <string name="entry_listview">1. ListView + SimpleAdapter</string>
+    <string name="entry_dialog">2. 自定义布局 AlertDialog</string>
+    <string name="entry_menu">3. XML 定义菜单</string>
+    <string name="entry_actionmode">4. ActionMode 上下文菜单</string>
+    <string name="entry_recyclerview">5. RecyclerView 列表</string>
+
+    <string name="title_listview">ListView 与 SimpleAdapter</string>
+    <string name="title_dialog">自定义 AlertDialog</string>
+    <string name="title_menu">XML 定义菜单</string>
+    <string name="title_actionmode">ActionMode 上下文菜单</string>
+    <string name="title_recyclerview">RecyclerView 列表</string>
+
+    <string name="listview_hint">点击任意一项：弹出 Toast 显示选中信息，同时发送一条通知（通知图标为应用图标，标题为列表项内容）。</string>
+    <string name="dialog_hint">点击下面的按钮，弹出以自定义布局（Username / Password + Cancel / Sign in）构建的 AlertDialog。</string>
+    <string name="dialog_show">显示登录对话框</string>
+    <string name="dialog_title">ANDROID APP</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_sign_in">Sign in</string>
+
+    <string name="menu_hint">点击右上角菜单（三个点）：字体大小（小 10 号 / 中 16 号 / 大 20 号）、普通菜单项（点击弹 Toast）、字体颜色（红色 / 黑色）。</string>
+    <string name="menu_test_text">测试文本：字体大小与字体颜色会随菜单选择改变。</string>
+    <string name="menu_font_size">字体大小</string>
+    <string name="font_small">小（10 号）</string>
+    <string name="font_medium">中（16 号）</string>
+    <string name="font_large">大（20 号）</string>
+    <string name="menu_normal">普通菜单项</string>
+    <string name="menu_font_color">字体颜色</string>
+    <string name="color_red">红色</string>
+    <string name="color_black">黑色</string>
+
+    <string name="actionmode_hint">长按任意列表项，进入上下文操作模式（ActionMode），顶部出现操作菜单，可选择删除或分享。</string>
+    <string name="action_delete">删除</string>
+    <string name="action_share">分享</string>
+
+    <string name="recyclerview_hint">列表项包含图片与名称；单击名称即可在列表末尾增加一条记录，列表立即刷新（滚动正常、点击对象正确、更新后无错位）。</string>
+</resources>
