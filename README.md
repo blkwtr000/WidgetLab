@@ -64,7 +64,47 @@ gradlew.bat assembleDebug
 
 方式三（直接安装，免构建）：下载 Release 中的 debug APK —— [app-debug.apk v1.0](https://github.com/blkwtr000/WidgetLab/releases/download/v1.0/app-debug.apk)，手机点击安装（需允许"未知来源"），或 `adb install app-debug.apk`。Release 页：https://github.com/blkwtr000/WidgetLab/releases/tag/v1.0
 
-## 四、验收要点
+## 四、运行效果（Android 13 模拟器实跑）
+
+以下截图来自 Android 13（API 33，Pixel 5，1080×2340）模拟器安装本仓库 `app-debug.apk` 后的实际运行，不是设计稿。
+
+**首页：五个实验入口**
+
+![首页](docs/screenshots/01_home.png)
+
+**实验 1：ListView + SimpleAdapter（图片 + 名称，6 条动物数据）**
+
+![实验1列表](docs/screenshots/02_listview.png)
+
+**实验 1：点击「狮子」弹出 Toast（底部提示「你选中了第 4 项：狮子」）**
+
+![Toast](docs/screenshots/03_toast.png)
+
+**实验 1：同一次点击发送的通知（通知栏，图标为应用图标，标题为列表项内容）**
+
+![通知](docs/screenshots/04_notification.png)
+
+**实验 2：自定义布局 AlertDialog（Username / Password + CANCEL / SIGN IN）**
+
+![自定义对话框](docs/screenshots/05_dialog.png)
+
+**实验 3：XML 菜单展开（字体大小 / 普通菜单项 / 字体颜色）**
+
+![菜单展开](docs/screenshots/07_menu_open.png)
+
+**实验 3：选「大（20 号）」后测试文本明显变大**
+
+![字体变大](docs/screenshots/08b_font_large.png)
+
+**实验 4：长按列表项进入 ActionMode（顶部「已选择：猫」+ 删除 / 分享）**
+
+![ActionMode](docs/screenshots/09_actionmode.png)
+
+**实验 5：单击「狮子」的名称后，列表末尾立即新增第 7 条记录（原 6 条）**
+
+![RecyclerView](docs/screenshots/11_recycler_after.png)
+
+## 五、验收要点
 
 1. 打开 App 后是五个入口按钮，逐个进入即可看到对应实验效果。
 2. 实验 1 点击任一项：屏幕底部弹出 Toast，同时通知栏出现一条通知（Android 13 及以上首次点击会弹出通知权限申请，需允许）。
@@ -73,7 +113,8 @@ gradlew.bat assembleDebug
 5. 实验 4 长按列表项进入上下文操作模式，顶部出现操作菜单，可删除或分享。
 6. 实验 5 单击任一条目的名称，列表末尾立即新增一条同类记录；上下滚动、连续点击不同条目均无错位。
 
-## 五、验证说明
+## 六、验证说明
 
-- 本仓库版本已在本地（Windows + JDK 21 + Android SDK 35 + Gradle 8.9）执行 `assembleDebug` 构建成功，生成 `app-debug.apk`（约 5.8 MB），并已用 `aapt dump badging` 核对包名 `com.example.widgetlab`、启动 Activity 与 `POST_NOTIFICATIONS` 权限。
-- 构建环境未安装模拟器/未连接真机，因此界面效果需在设备或模拟器上运行后查看；代码逻辑按上述验收要点逐一实现，README 不提供未经设备验证的运行截图。
+- **构建**：Windows + JDK 21 + Android SDK 35 + Gradle 8.9 下 `assembleDebug` 通过，生成 `app-debug.apk`（5,846,879 字节）；`aapt dump badging` 核对包名 `com.example.widgetlab`、启动 Activity 与 `POST_NOTIFICATIONS` 权限无误。
+- **运行**：在自建 Android 13（API 33）模拟器上安装 debug APK，按验收要点逐条走通，第四节截图均为实跑结果：列表 Toast、通知（标题为“狮子”）、自定义对话框、XML 菜单字号变化、ActionMode、RecyclerView 新增第 7 条记录。
+- **边界**：仅覆盖 Android 13 单一版本，未做多机型/多版本回归；通知需允许通知权限（模拟器上已授权）；无设备时可用 `adb install` 或直接安装 Release 中的 APK 复现。
