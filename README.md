@@ -62,6 +62,8 @@ gradlew.bat assembleDebug
 
 产物：`app/build/outputs/apk/debug/app-debug.apk`，可 `adb install` 侧载。
 
+方式三（直接安装，免构建）：下载 Release 中的 debug APK —— [app-debug.apk v1.0](https://github.com/blkwtr000/WidgetLab/releases/download/v1.0/app-debug.apk)，手机点击安装（需允许"未知来源"），或 `adb install app-debug.apk`。Release 页：https://github.com/blkwtr000/WidgetLab/releases/tag/v1.0
+
 ## 四、验收要点
 
 1. 打开 App 后是五个入口按钮，逐个进入即可看到对应实验效果。
